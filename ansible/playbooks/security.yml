@@ -1,0 +1,39 @@
+---
+- name: Configure SSH and Firewall
+  hosts: local
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Allow SSH
+      community.general.ufw:
+        rule: limit
+        port: "22"
+        proto: tcp
+
+    - name: Allow Nginx host port
+      community.general.ufw:
+        rule: allow
+        port: "81"
+        proto: tcp
+
+    - name: Allow project Nginx port
+      community.general.ufw:
+        rule: allow
+        port: "8080"
+        proto: tcp
+
+    - name: Set incoming traffic policy
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+
+    - name: Set outgoing traffic policy
+      community.general.ufw:
+        direction: outgoing
+        policy: allow
+
+    - name: Enable UFW
+      community.general.ufw:
+        state: enabled
+        logging: "low"
