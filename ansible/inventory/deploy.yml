@@ -1,0 +1,28 @@
+---
+- name: Deploy Nginx
+  hosts: local
+  gather_facts: false
+
+  vars:
+    terraform_data: "{{ lookup('file', 'terraform_outputs.json') | from_json }}"
+
+    network_name: "{{ terraform_data.network_names.value.dev }}"
+    volume_name: "{{ terraform_data.volume_names.value.dev }}"
+
+  tasks:
+    - name: Run Nginx container
+      community.docker.docker_container:
+        name: infra-automation-nginx
+        image: nginx:alpine
+        state: started
+        pull: always
+        restart_policy: unless-stopped
+
+        ports:
+          - "8080:80"
+
+        networks:
+          - name: "{{ network_name }}"
+
+        volumes:
+          - "{{ volume_name }}:/usr/share/nginx/html"

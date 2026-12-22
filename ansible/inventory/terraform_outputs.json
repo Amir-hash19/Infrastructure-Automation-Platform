@@ -1,0 +1,58 @@
+{
+  "network_ids": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "dev": "string",
+        "staging": "string"
+      }
+    ],
+    "value": {
+      "dev": "969fd7fa425a9f631d358f6f9c7037567cd88f64606c91758a19ff5d0ec7f7df",
+      "staging": "2a1f8ef1952c17d1463e7ade256949dc232a8f353aa382d96733f5335a9f886a"
+    }
+  },
+  "network_names": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "dev": "string",
+        "staging": "string"
+      }
+    ],
+    "value": {
+      "dev": "infra-automation-dev-network",
+      "staging": "infra-automation-staging-network"
+    }
+  },
+  "volume_mountpoints": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "dev": "string",
+        "staging": "string"
+      }
+    ],
+    "value": {
+      "dev": "/var/lib/docker/volumes/infra-automation-dev-volume/_data",
+      "staging": "/var/lib/docker/volumes/infra-automation-staging-volume/_data"
+    }
+  },
+  "volume_names": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "dev": "string",
+        "staging": "string"
+      }
+    ],
+    "value": {
+      "dev": "infra-automation-dev-volume",
+      "staging": "infra-automation-staging-volume"
+    }
+  }
+}
